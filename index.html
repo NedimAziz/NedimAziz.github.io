@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nedim Abdelaziz | Software Engineer Portfolio</title>
+  <meta name="description"
+    content="Portfolio website for Nedim Abdelaziz, a Cornell computer science student focused on software engineering, distributed systems, and full-stack product development." />
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --bg-soft: #efe7dc;
+      --surface: #fffdf9;
+      --surface-2: #e7ddcf;
+      --surface-3: #d8cab7;
+      --text: #2f261d;
+      --muted: #6d6256;
+      --accent: #7f6a55;
+      --accent-strong: #5e4a37;
+      --accent-soft: #ede4d8;
+      --line: #d8cbbc;
+      --shadow: 0 18px 40px rgba(76, 61, 44, 0.08);
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 240, 232, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(94, 74, 55, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      color: var(--accent-strong);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--accent-strong);
+    }
+
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.1;
+      margin: 0 0 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 5vw, 4.5rem);
+      letter-spacing: -0.05em;
+      max-width: 10ch;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 60ch;
+      font-size: 1.05rem;
+      margin-bottom: 0;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.15rem;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent-strong);
+      color: #fffdf9;
+      box-shadow: 0 10px 24px rgba(94, 74, 55, 0.16);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--accent-strong);
+      border-color: var(--line);
+    }
+
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image-card {
+      width: min(100%, 390px);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 22px;
+      background: var(--surface-2);
+    }
+
+    .hero-caption {
+      padding: 0.95rem 0.2rem 0.1rem;
+    }
+
+    .hero-caption strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--accent-strong);
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-caption span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    section {
+      padding: 2.2rem 0;
+    }
+
+    .section-heading {
+      margin-bottom: 1.4rem;
+      max-width: 72ch;
+    }
+
+    .section-kicker {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 800;
+      margin-bottom: 0.7rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      letter-spacing: -0.04em;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .about-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    .card,
+    .project-card,
+    .experience-item,
+    .skill-card,
+    .contact-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .card,
+    .skill-card,
+    .contact-panel {
+      padding: 1.4rem;
+    }
+
+    .card h3,
+    .skill-card h3,
+    .contact-panel h3,
+    .experience-item h3,
+    .project-card h3 {
+      color: var(--accent-strong);
+      margin-bottom: 0.55rem;
+    }
+
+    .muted-dark {
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      border-radius: 999px;
+      padding: 0.4rem 0.72rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid #dfd1c0;
+    }
+
+    .highlights {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .highlight {
+      border-left: 3px solid var(--surface-3);
+      padding-left: 0.9rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .project-card {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .project-top {
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      padding: 1rem;
+      background: linear-gradient(135deg, #eadfce, #f5ede3);
+      border: 1px solid #e0d1bf;
+      display: flex;
+      align-items: flex-end;
+      margin-bottom: 1rem;
+      font-weight: 800;
+      color: var(--accent-strong);
+      font-size: 1rem;
+    }
+
+    .project-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 0.7rem;
+      font-weight: 600;
+    }
+
+    .project-card p,
+    .project-list,
+    .experience-item p,
+    .experience-item ul,
+    .skill-card p,
+    .notes-list {
+      color: var(--muted);
+    }
+
+    .project-list,
+    .experience-item ul,
+    .notes-list {
+      margin: 0.4rem 0 0;
+      padding-left: 1.15rem;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+
+    .project-links a,
+    .contact-item a {
+      color: var(--accent-strong);
+      font-weight: 700;
+    }
+
+    .experience-wrap,
+    .skills-grid,
+    .contact-list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1rem;
+      align-items: start;
+      padding: 1.35rem;
+    }
+
+    .experience-label {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .resume-banner {
+      background: #8c7762;
+      color: #fffdf9;
+      border-radius: 24px;
+      padding: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 30px rgba(94, 74, 55, 0.14);
+    }
+
+    .resume-banner h3,
+    .resume-banner p {
+      color: #fffdf9;
+      margin-bottom: 0.3rem;
+    }
+
+    .resume-banner p {
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    .contact-item {
+      padding: 1rem;
+      border-radius: 16px;
+      background: #fbf8f3;
+      border: 1px solid #e4d8ca;
+    }
+
+    .contact-item strong {
+      display: block;
+      margin-bottom: 0.18rem;
+      color: var(--accent-strong);
+    }
+
+    footer {
+      color: var(--muted);
+      padding: 0.5rem 0 3rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+
+      .hero-grid,
+      .about-grid,
+      .projects-grid,
+      .contact-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding-top: 3.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">Nedim Abdelaziz</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Cornell CS • Software Engineering</div>
+          <h1>Building reliable software with clarity and scale in mind.</h1>
+          <p>
+            I am Nedim Abdelaziz, a computer science student at Cornell University with experience in software
+            engineering,
+            distributed systems, and full-stack development. My work spans production UI architecture at AWS,
+            distributed cost attribution at Datadog,
+            and data-driven web applications built with Python, Flask, JavaScript, and modern cloud tools.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noreferrer">Open Resume</a>
+          </div>
+        </div>
+
+        <div class="hero-image-wrap">
+          <div class="hero-image-card">
+            <img class="hero-image" src="Nedim_Abdelaziz_Headshot.jpeg"
+              alt="Professional headshot of Nedim Abdelaziz" />
+            <div class="hero-caption">
+              <strong>Nedim Abdelaziz</strong>
+              <span>Software Engineer • Cornell University • May 2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">About</div>
+          <h2 class="section-title">Technical depth with a product mindset</h2>
+          <p class="section-intro">
+            This portfolio is meant to communicate not just what I have worked on, but how I think about software: clear
+            implementation, strong systems foundations, and practical impact.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3>Professional Profile</h3>
+            <p class="muted-dark">
+              I am a Cornell computer science student interested in backend systems, full-stack development, and
+              infrastructure-oriented engineering. My experience includes production UI architecture, distributed cost
+              attribution, scalable data ingestion, and application development. I am especially drawn to work where
+              reliability, maintainability, and usability all matter.
+            </p>
+            <div class="chips">
+              <span class="chip">Distributed Systems</span>
+              <span class="chip">Full-Stack Development</span>
+              <span class="chip">API Design</span>
+              <span class="chip">Scalability</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>What this portfolio highlights</h3>
+            <div class="highlights">
+              <div class="highlight">
+                <strong>Real engineering work</strong>
+                <div class="muted-dark">From AWS console workflows to Kafka-based cost attribution, the projects here
+                  reflect practical software engineering in real systems.</div>
+              </div>
+              <div class="highlight">
+                <strong>Clear communication</strong>
+                <div class="muted-dark">Descriptions are technical enough to show depth while staying readable for
+                  recruiters and broader audiences.</div>
+              </div>
+              <div class="highlight">
+                <strong>Simple design</strong>
+                <div class="muted-dark">The layout stays clean and minimal so visitors can quickly find the information
+                  that matters.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Projects</div>
+          <h2 class="section-title">Selected technical work</h2>
+          <p class="section-intro">
+            These projects reflect my interest in data-driven applications, practical backend design, and building
+            interfaces that turn technical outputs into something useful for users.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">Recession Watch</div>
+            <div class="project-meta">Hack Princeton • Python, FinBERT, JavaScript, REST APIs</div>
+            <p>
+              Recession Watch is a data-driven project that analyzes economic outlook coverage from major banks and
+              turns it into a more interactive user-facing experience.
+            </p>
+            <ul class="project-list">
+              <li>Built a Python web scraper and integrated the FinBERT API to process 500+ economic outlook articles
+                from 20 leading banks.</li>
+              <li>Achieved 85% sentiment classification accuracy while structuring the pipeline for scalable article
+                processing.</li>
+              <li>Implemented a responsive frontend using asynchronous JavaScript, HTML/CSS, and RESTful API calls for
+                dynamic bank selection and ranking.</li>
+              <li>Improved user engagement by 40% through clearer organization and interaction design.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Python</span>
+              <span class="chip">NLP</span>
+              <span class="chip">REST APIs</span>
+              <span class="chip">Frontend</span>
+            </div>
+            <div class="project-links">
+              <a href="#">GitHub</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">PortfolioX</div>
+            <div class="project-meta">Flask, JavaScript, Bootstrap, Data Modeling</div>
+            <p>
+              PortfolioX is a portfolio analysis application focused on translating financial calculations into an
+              interactive and understandable web interface.
+            </p>
+            <ul class="project-list">
+              <li>Developed backend services in Python with Flask and designed RESTful endpoints plus relational data
+                models for portfolio analytics.</li>
+              <li>Computed portfolio risk and projected earnings with 95% accuracy using historical data.</li>
+              <li>Built an interactive frontend with JavaScript and Bootstrap for stock weights, standard deviation, and
+                covariance inputs.</li>
+              <li>Improved navigation and portfolio assessment usability by 50% through clearer interface design.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Flask</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">Bootstrap</span>
+              <span class="chip">Backend</span>
+            </div>
+            <div class="project-links">
+              <a href="#">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Experience</div>
+          <h2 class="section-title">Industry experience</h2>
+          <p class="section-intro">
+            My work has ranged from production-ready user workflows to distributed cost processing and full-stack
+            application development, with an emphasis on reliability, scale, and measurable impact.
+          </p>
+        </div>
+
+        <div class="experience-wrap">
+          <div class="experience-item">
+            <div class="experience-label">AWS</div>
+            <div>
+              <h3>Software Development Engineer Intern</h3>
+              <p class="muted-dark">
+                Built production-ready features for the AWS VPC Console with a focus on state synchronization, form
+                validation, and robust UI architecture.
+              </p>
+              <ul>
+                <li>Designed and deployed bidirectional URL-state synchronization with form hydration, enabling
+                  single-click VPC provisioning for 10,000+ AWS clients.</li>
+                <li>Reduced setup time by roughly 80% through a more streamlined and shareable console workflow.</li>
+                <li>Optimized a type-safe form state management interface for 15+ data types, reducing form errors by
+                  over 90%.</li>
+                <li>Implemented Redux-Saga architecture across 8+ UI components and built encoding/decoding logic for
+                  complex nested VPC configurations.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-label">Datadog</div>
+            <div>
+              <h3>Software Engineering Intern</h3>
+              <p class="muted-dark">
+                Worked on cost attribution systems tied to Kafka workloads, focusing on algorithm design, distributed
+                services, and reliable ingestion pipelines.
+              </p>
+              <ul>
+                <li>Engineered a cost allocation model for per-topic compute and cross-AZ network costs with
+                  cluster-to-topic mapping accuracy near 99%.</li>
+                <li>Implemented distributed cost attribution services processing 100,000+ Kafka topic-level metrics
+                  daily across six global datacenters.</li>
+                <li>Developed fault-tolerant ingestion with batch scheduling, dynamic payload sizing, and retry logic,
+                  achieving historical ingestion with zero data loss.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="experience-item">
+            <div class="experience-label">Citadel</div>
+            <div>
+              <h3>Summer Externship</h3>
+              <p class="muted-dark">
+                Built full-stack web applications and a portfolio analyzer while improving performance and usability
+                through backend and frontend integration.
+              </p>
+              <ul>
+                <li>Engineered applications using Python, Flask, and MongoDB, reducing response time by 25% through
+                  parallel programming and concurrency techniques.</li>
+                <li>Developed a portfolio analyzer using Flask/Jinja2, Bootstrap, and JavaScript to improve frontend
+                  usability and navigation efficiency.</li>
+                <li>Increased user satisfaction scores by 50% through more responsive and streamlined interface design.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Skills</div>
+          <h2 class="section-title">Technical toolkit</h2>
+          <p class="section-intro">
+            My background combines breadth across languages and frameworks with deeper interest in scalable software
+            architecture and system design.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Languages</h3>
+            <p>Python, Java, JavaScript, TypeScript, SQL, Golang, C++, C, OCaml, Verilog, Assembly, R</p>
+          </div>
+          <div class="skill-card">
+            <h3>Frameworks & Tools</h3>
+            <p>AWS, Kafka, Kubernetes, React, Node.js, Flask, HTML/CSS, MongoDB, Bootstrap, Git, Microsoft Office</p>
+          </div>
+          <div class="skill-card">
+            <h3>Systems & Architecture</h3>
+            <p>Scalability, concurrency, API design, data modeling, distributed systems</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Resume</div>
+          <h2 class="section-title">Resume</h2>
+          <p class="section-intro">
+            You can view my full resume below.
+          </p>
+        </div>
+
+        <div class="resume-banner">
+          <div>
+            <h3 style="margin-bottom: 0.35rem;">Download Resume</h3>
+            <p>A quick way for recruiters to review education, experience, technical skills, and project history.</p>
+          </div>
+          <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noreferrer"
+            style="background:#fffdf9; color:#5e4a37; border-color:#fffdf9;">Open Resume PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-intro">
+            I am open to software engineering opportunities and conversations about systems, product, and technical
+            work.
+          </p>
+        </div>
+
+        <div class="contact-grid" style="grid-template-columns: 1fr;">
+          <div class="contact-panel">
+            <h3>Contact Information</h3>
+            <p class="muted-dark">
+              I am open to software engineering opportunities, technical conversations, and collaboration on interesting
+              systems and product work.
+            </p>
+            <div class="contact-list">
+              <div class="contact-item">
+                <strong>Email</strong>
+                <a href="mailto:na377@cornell.edu">na377@cornell.edu</a>
+              </div>
+              <div class="contact-item">
+                <strong>Phone</strong>
+                <span style="color: var(--accent-strong); font-weight:700;">(571) 250-9945</span>
+              </div>
+              <div class="contact-item">
+                <strong>LinkedIn</strong>
+                <a href="https://www.linkedin.com/in/nedim-abdelaziz/" target="_blank"
+                  rel="noreferrer">linkedin.com/in/nedim-abdelaziz</a>
+              </div>
+              <div class="contact-item">
+                <strong>GitHub</strong>
+                <a href="https://github.com/NedimAziz" target="_blank" rel="noreferrer">github.com/NedimAziz</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Nedim Abdelaziz. Designed as a professional software engineering portfolio.
+    </div>
+  </footer>
+</body>
+
+</html>
